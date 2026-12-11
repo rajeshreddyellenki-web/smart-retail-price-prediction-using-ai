@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Retail Price Prediction</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #eef2f7; margin: 0; padding: 24px 16px; }
+    .card { max-width: 460px; margin: auto; background: #fff; padding: 24px;
+            border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+    h1 { font-size: 22px; color: #1f3a5f; text-align: center; }
+    label { display: block; margin-top: 12px; font-size: 14px; color: #333; }
+    input, select { width: 100%; box-sizing: border-box; padding: 9px; margin-top: 4px;
+                    border: 1px solid #bbb; border-radius: 6px; }
+    button { width: 100%; margin-top: 20px; padding: 12px; border: 0; border-radius: 6px;
+             background: #1f6feb; color: #fff; font-size: 16px; cursor: pointer; }
+    .result { margin-top: 20px; padding: 14px; background: #e7f6e7; border-radius: 8px; text-align: center; }
+    .price { font-size: 28px; font-weight: bold; color: #1b7a2f; }
+    .error { margin-top: 20px; padding: 12px; background: #fdecea; color: #a12622; border-radius: 8px; }
+    small { display: block; margin-top: 16px; text-align: center; color: #777; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Smart Retail Price Prediction Using AI</h1>
+    <form method="post">
+      <label>Product Category
+        <select name="category">
+          {% for item in categories %}
+          <option {% if values.category == item %}selected{% endif %}>{{ item }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Season
+        <select name="season">
+          {% for item in seasons %}
+          <option {% if values.season == item %}selected{% endif %}>{{ item }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      {% for name, field in fields.items() %}
+      <label>{{ field[0] }}
+        <input type="number" step="any" name="{{ name }}" min="{{ field[1] }}"
+               max="{{ field[2] }}" value="{{ values[name] }}" required>
+      </label>
+      {% endfor %}
+      <button type="submit">Predict Price</button>
+    </form>
+
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    {% if result %}
+    <div class="result">
+      <div>Recommended Selling Price</div>
+      <div class="price">Rs. {{ result.price }}</div>
+      <div>Profit per unit: Rs. {{ result.profit }} ({{ result.margin }}% margin)</div>
+    </div>
+    {% endif %}
+    <small>Model: {{ model.name }} | R&sup2; score on test data: {{ "%.3f"|format(model.r2) }}</small>
+  </div>
+</body>
+</html>
